@@ -4,7 +4,7 @@
 
 StepCheck is a web app for high-school and first-year university students. You photograph your own handwritten math or physics solution, and StepCheck reads it, checks every line against the line before it, and points to the **first step that went wrong**. Then it gives you three hints, each a bit more specific, and checks your corrected step. It does not hand you the answer unless you ask for it.
 
-- **Live demo:** https://stepcheck.vercel.app _(replace with your Vercel URL)_
+- **Live demo:** https://stepcheck-nu.vercel.app
 - **Demo video:** https://youtu.be/XXXXXXXX _(replace with your video link)_
 - **Hackathon:** STEM2Connect AI Hackathon, Education track
 
