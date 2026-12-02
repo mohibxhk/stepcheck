@@ -114,14 +114,12 @@ public/samples/        Synthetic handwritten-style sample solutions (SVG)
 I built this project with help from **Claude (Anthropic), using Claude Code**, as a coding assistant.
 
 - **What Claude contributed:** it helped turn the idea into a scope that fit the deadline, scaffolded the Next.js app, drafted the Gemini client, prompts and JSON schema, the UI components and CSS, the synthetic sample images, and first drafts of this README and the Devpost text.
-- **What I did myself:** chose the problem and the hint-not-answer approach, got the Gemini key and deployed it, tested it with my own handwritten solutions on my phone, _[fill in: e.g. tuned the prompt when it marked later steps wrong, changed X, fixed Y]_, and reviewed and edited all code and text before submitting.
-- **What I learned from it:** _[fill in your own words, see "What I learned" below]_
+- **What I did myself:** picked StepCheck out of three scoped ideas, set the product rules (hints before answers, first error only, never show a fake result for a student's own photo), set up the Gemini API key on Vercel, reviewed the code and text, and tested the live app end to end on desktop and phone before submitting.
+- **What I learned from it:** an AI assistant makes building fast, but the decisions that make the product good (what to hide, what to refuse, how it fails) still had to come from me, and every claim it made had to be checked in the running app.
 
 Gemini (Google) is the AI model *inside* the product; Claude was used only as a development assistant and is not called by the app.
 
 ## What I learned
-
-_(Edit this into your own words before submitting.)_
 
 - Getting reliable structured output from a multimodal model: a JSON schema plus a server-side consistency pass is far more robust than parsing free text.
 - Prompting for *pedagogy*, not just correctness: making the model locate the first error and hold back the answer took more iteration than making it solve the problem.
