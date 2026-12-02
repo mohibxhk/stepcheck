@@ -49,8 +49,8 @@ export async function POST(req) {
         result: cleanResult(SAMPLE_RESULTS[sampleId].result),
       });
     }
-    const error = e.status === 0
-      ? 'The AI is not configured on this server yet. You can still try the three sample solutions.'
+    const error = e.status === 0 || [400, 401, 403].includes(e.status)
+      ? 'The AI is not set up correctly on this server right now. You can still try the three sample solutions.'
       : 'The AI service is busy right now (free tier limit). Wait 30 seconds and try again, or try a sample.';
     return Response.json({ error }, { status: 503 });
   }
