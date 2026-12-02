@@ -42,13 +42,13 @@ StepCheck's core feature is AI. Without it the app does nothing.
 
 | Where | What the AI does |
 |---|---|
-| `POST /api/check` | **Google Gemini** (multimodal, default `gemini-2.5-flash`) receives the photo and a system prompt. It transcribes the handwriting, judges each step against the previous ones, finds the first error, classifies it, and writes three escalating hints, the corrected step and the final answer. The response is forced into a JSON schema (`responseSchema`) so the UI can render it reliably. |
+| `POST /api/check` | **Google Gemini** (multimodal, default `gemini-3.5-flash-lite`) receives the photo and a system prompt. It transcribes the handwriting, judges each step against the previous ones, finds the first error, classifies it, and writes three escalating hints, the corrected step and the final answer. The response is forced into a JSON schema (`responseSchema`) so the UI can render it reliably. |
 | `POST /api/verify` | Gemini judges whether the student's rewritten step is a correct continuation from the previous step, without revealing the answer if it is not. |
 
 Design choices:
 
 - **Structured output, then server-side cleanup.** `lib/prompts.js#cleanResult` makes the statuses internally consistent (everything before the first error is correct, everything after is "not checked") even if the model is sloppy.
-- **Model fallback chain.** If the primary model is rate-limited (HTTP 429) or overloaded, the server retries with `gemini-2.5-flash-lite`. If both model names are retired, it asks the API for a current Flash model.
+- **Model fallback chain.** If the primary model is rate-limited (HTTP 429) or overloaded, the server retries with `gemini-3.6-flash`. If both model names are retired, it asks the API for a current Flash model.
 - **Offline mode for the demo samples.** If Gemini is unavailable, the three built-in samples return a saved analysis, and the UI says so ("Offline demo result"). Custom photos never get a fake result: they get an honest "AI is busy, try again" message.
 - **Key safety.** The Gemini key only lives in a server environment variable. The browser talks to our own API routes, never to Google directly.
 - **Cost and abuse control.** Images are resized in the browser to 1600 px JPEG before upload, and each IP is limited to 8 checks per minute.
@@ -87,8 +87,8 @@ Production build: `npm run build && npm start`.
 | Name | Required | Default | Purpose |
 |---|---|---|---|
 | `GEMINI_API_KEY` | yes, for live AI | none | Google AI Studio key, server-side only |
-| `GEMINI_MODEL` | no | `gemini-2.5-flash` | Primary model |
-| `GEMINI_FALLBACK_MODEL` | no | `gemini-2.5-flash-lite` | Used when the primary is rate-limited |
+| `GEMINI_MODEL` | no | `gemini-3.5-flash-lite` | Primary model |
+| `GEMINI_FALLBACK_MODEL` | no | `gemini-3.6-flash` | Comma-separated fallbacks, tried in order when the primary is rate-limited or retired |
 
 ## Project structure
 
