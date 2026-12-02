@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+<rect width="1200" height="900" fill="#fdfcf6"/>
+<g stroke="#c8d5e6" stroke-width="2"><line x1="0" y1="150" x2="1200" y2="150"/><line x1="0" y1="230" x2="1200" y2="230"/><line x1="0" y1="310" x2="1200" y2="310"/><line x1="0" y1="390" x2="1200" y2="390"/><line x1="0" y1="470" x2="1200" y2="470"/><line x1="0" y1="550" x2="1200" y2="550"/><line x1="0" y1="630" x2="1200" y2="630"/><line x1="0" y1="710" x2="1200" y2="710"/><line x1="0" y1="790" x2="1200" y2="790"/><line x1="0" y1="870" x2="1200" y2="870"/></g>
+<line x1="110" y1="0" x2="110" y2="900" stroke="#e6aaaa" stroke-width="2"/>
+<g transform="rotate(-0.7 600 450)" font-family="'Bradley Hand','Segoe Print','Comic Sans MS',cursive" font-weight="bold" fill="#1f2b62">
+<text x="140" y="120" font-size="44">Q. Solve 5(x − 2) − 3 = 2x + 8</text><text x="170" y="218" font-size="50">5x − 10 − 3 = 2x + 8</text><text x="176" y="298" font-size="50">5x − 13 = 2x + 8</text><text x="166" y="378" font-size="50">5x − 2x = 8 − 13</text><text x="178" y="458" font-size="50">3x = −5</text><text x="172" y="538" font-size="50">x = −5/3</text>
+</g>
+</svg>

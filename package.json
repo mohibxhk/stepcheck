@@ -1,0 +1,17 @@
+{
+  "name": "stepcheck",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Photograph your worked math or physics solution. StepCheck finds the first wrong step and gives escalating hints, not the answer.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev -p 3610",
+    "build": "next build",
+    "start": "next start -p 3610"
+  },
+  "dependencies": {
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
