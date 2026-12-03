@@ -43,6 +43,7 @@ export default function Home() {
   const [runId, setRunId] = useState(0);
   const [dragOver, setDragOver] = useState(false);
   const fileRef = useRef(null);
+  const cameraRef = useRef(null);
   const resultRef = useRef(null);
 
   function resetResult() {
@@ -137,23 +138,29 @@ export default function Home() {
             ) : (
               <div
                 className={`drop${dragOver ? ' over' : ''}`}
-                role="button"
-                tabIndex={0}
-                onClick={() => fileRef.current?.click()}
-                onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && fileRef.current?.click()}
                 onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
                 onDragLeave={() => setDragOver(false)}
                 onDrop={(e) => { e.preventDefault(); setDragOver(false); handleFile(e.dataTransfer.files?.[0]); }}
               >
-                <strong>Take or upload a photo</strong>
-                <span>One problem per photo works best. Keep it flat and well lit.</span>
+                <div className="pick">
+                  <button className="btn" onClick={() => cameraRef.current?.click()}>Take a photo</button>
+                  <button className="btn secondary" onClick={() => fileRef.current?.click()}>Choose from gallery</button>
+                </div>
+                <span>One problem per photo works best. Keep it flat and well lit. On a computer you can also drop an image here.</span>
               </div>
             )}
+            <input
+              ref={cameraRef}
+              type="file"
+              accept="image/*"
+              capture="environment"
+              hidden
+              onChange={(e) => { handleFile(e.target.files?.[0]); e.target.value = ''; }}
+            />
             <input
               ref={fileRef}
               type="file"
               accept="image/*"
-              capture="environment"
               hidden
               onChange={(e) => { handleFile(e.target.files?.[0]); e.target.value = ''; }}
             />

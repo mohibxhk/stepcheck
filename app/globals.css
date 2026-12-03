@@ -140,3 +140,7 @@ footer { margin-top: 36px; font-size: 13px; color: var(--muted); border-top: 1px
   .how { grid-template-columns: 1fr; }
   .btn.small { flex: 1; }
 }
+
+.drop { cursor: default; }
+.pick { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 6px; }
+@media (max-width: 600px) { .pick .btn { flex: 1 1 140px; padding: 12px 14px; font-size: 15px; } }
