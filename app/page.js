@@ -43,7 +43,6 @@ export default function Home() {
   const [runId, setRunId] = useState(0);
   const [dragOver, setDragOver] = useState(false);
   const fileRef = useRef(null);
-  const cameraRef = useRef(null);
   const resultRef = useRef(null);
 
   function resetResult() {
@@ -143,20 +142,11 @@ export default function Home() {
                 onDrop={(e) => { e.preventDefault(); setDragOver(false); handleFile(e.dataTransfer.files?.[0]); }}
               >
                 <div className="pick">
-                  <button className="btn" onClick={() => cameraRef.current?.click()}>Take a photo</button>
-                  <button className="btn secondary" onClick={() => fileRef.current?.click()}>Choose from gallery</button>
+                  <button className="btn" onClick={() => fileRef.current?.click()}>Take a photo</button>
                 </div>
-                <span>One problem per photo works best. Keep it flat and well lit. On a computer you can also drop an image here.</span>
+                <span>Use your camera or pick a photo from your gallery. One problem per photo works best. On a computer you can also drop an image here.</span>
               </div>
             )}
-            <input
-              ref={cameraRef}
-              type="file"
-              accept="image/*"
-              capture="environment"
-              hidden
-              onChange={(e) => { handleFile(e.target.files?.[0]); e.target.value = ''; }}
-            />
             <input
               ref={fileRef}
               type="file"
