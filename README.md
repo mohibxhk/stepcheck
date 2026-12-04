@@ -5,7 +5,7 @@ Find the step where your working went wrong.
 StepCheck is a web app for high-school and first-year university students. You take a photo of your handwritten math or physics solution. StepCheck reads it, checks each line against the lines before it, and marks the first step that went wrong. You then get up to three hints, each more specific than the last, and StepCheck checks your corrected step. It only shows the answer if you ask for it.
 
 - Live demo: https://stepcheck-nu.vercel.app
-- Demo video: https://youtu.be/XXXXXXXX _(replace with your video link)_
+- Demo video: https://www.youtube.com/watch?v=nzb73uf8BJc
 - Hackathon: STEM2Connect AI Hackathon, Education track
 
 ## The problem
